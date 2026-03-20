@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>sh.diced.scrshot</string>
+    <key>CFBundleName</key>
+    <string>ScrShot</string>
+    <key>CFBundleDisplayName</key>
+    <string>ScrShot</string>
+    <key>CFBundleExecutable</key>
+    <string>ScrShot</string>
+    <key>LSUIElement</key>
+    <true/>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>sh.diced.scrshot</string>
+            </array>
+        </dict>
+    </array>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+</dict>
+</plist>

@@ -1,0 +1,40 @@
+name: Build
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  build-macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: macos-26-intel
+          - arch: arm64
+            runner: macos-26
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show build target
+        run: |
+          uname -m
+          swift --version
+
+      - name: Build app bundle
+        run: make
+
+      - name: Upload app artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScrShot.app-${{ matrix.arch }}
+          path: ScrShot.app
+          if-no-files-found: error
+          retention-days: 14
